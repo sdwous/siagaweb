@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiagaWeb — Family Disaster Readiness Agents</title>
+<meta name="description" content="An open agentic website: five browser agents turn household facts into a flood, earthquake or fire readiness plan for Indonesian families.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">OPEN AGENTIC WEB · BROWSER AGENT NETWORK</p>
+    <h1>SiagaWeb</h1>
+    <p class="lede">Five agents that live on this page turn your household facts into a disaster-readiness plan — risk profile, go-bag quantities, a budget-phased shopping list, and a family communication plan. Built for Indonesian families facing flood, earthquake and fire.</p>
+    <div class="badges">
+      <span>agent-manifest.json</span><span>siaga_web.network.json</span><span>browser runtime</span><span>BYOK</span><span>peer networks</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="card" aria-labelledby="household-h">
+    <h2 id="household-h">1 · Your household</h2>
+    <form id="household-form">
+      <label>People <input type="number" id="f-people" min="1" max="20" value="4"></label>
+      <label>Babies / toddlers <input type="number" id="f-babies" min="0" max="10" value="1"></label>
+      <label>Elderly members <input type="number" id="f-elderly" min="0" max="10" value="1"></label>
+      <label>Pets <input type="number" id="f-pets" min="0" max="10" value="0"></label>
+      <label>Main hazard
+        <select id="f-hazard">
+          <option value="flood" selected>Flood (banjir)</option>
+          <option value="earthquake">Earthquake (gempa)</option>
+          <option value="fire">Fire (kebakaran)</option>
+        </select>
+      </label>
+      <label>Days to cover <input type="number" id="f-days" min="1" max="14" value="3"></label>
+      <label>Budget (Rp) <input type="number" id="f-budget" min="0" step="50000" value="750000"></label>
+      <label>City / area <input type="text" id="f-city" value="Demak, Central Java" maxlength="60"></label>
+      <button type="submit" class="primary">Build our plan</button>
+    </form>
+    <p class="fine">Planning aid only — not an official warning service. For live emergencies follow BMKG, BNPB and local authorities. Prices are labelled estimates in rupiah.</p>
+
+    <h2>2 · Ask the agents</h2>
+    <div class="samples">
+      <button data-sample="We are 4 people with a baby and a grandmother in a flood-prone area. Build our 3-day plan on a Rp750,000 budget.">Flood family plan</button>
+      <button data-sample="What should go in our earthquake go-bag for 2 adults and a cat, 3 days, budget Rp500,000?">Earthquake + cat</button>
+      <button data-sample="Our budget is only Rp300,000 for 5 people, fire risk, 2 days. What do we buy first?">Tight budget</button>
+    </div>
+    <div id="chat" aria-live="polite"></div>
+    <form id="chat-form">
+      <input type="text" id="chat-input" placeholder="Ask Siaga… e.g. build a 3-day flood plan for 4 people" autocomplete="off">
+      <button type="submit" class="primary">Send</button>
+    </form>
+    <details id="settings">
+      <summary>⚙ AI model settings (bring your own key)</summary>
+      <p class="fine">With no key, the deterministic on-page planner runs every site action so you can test the full flow. Add a key and the published five-agent network runs in your browser against your chosen OpenAI-compatible router (e.g. Mozilla Otari or OpenRouter). Your key stays in this browser and is sent only to that router — never to this site or any peer site.</p>
+      <label>Router base URL <input type="url" id="s-base" value="https://api.otari.ai/api/v1"></label>
+      <label>Model <input type="text" id="s-model" value="alibaba/qwen3.8-flash"></label>
+      <label>API key <input type="password" id="s-key" placeholder="sk-…" autocomplete="off"></label>
+      <div class="row">
+        <button id="s-save" type="button">Save in this browser</button>
+        <button id="s-clear" type="button">Delete saved key</button>
+        <span id="s-status" class="fine"></span>
+      </div>
+    </details>
+
+    <h2>3 · Call another agentic website</h2>
+    <p class="fine">Paste a peer network URL (site base + network name). You approve the destination origin before anything is fetched; the peer's agents then run in <em>your</em> browser on <em>your</em> key.</p>
+    <form id="peer-form">
+      <input type="url" id="peer-url" placeholder="https://partner.example/their_network">
+      <button type="submit">Load peer network</button>
+    </form>
+    <div id="peer-result"></div>
+  </section>
+
+  <section class="card" aria-labelledby="plan-h">
+    <h2 id="plan-h">Your readiness plan</h2>
+    <div id="plan-summary" class="summary">Build a plan or ask the agents — the checklist, quantities and budget phases appear here, and agents update this same view through registered site actions.</div>
+    <div id="plan-items"></div>
+    <div class="row">
+      <button id="export-plan" type="button">Download plan (.txt)</button>
+      <button id="print-plan" type="button">Print</button>
+    </div>
+    <h3>Agent trace</h3>
+    <ol id="trace" class="trace"></ol>
+    <h3>The network on this page</h3>
+    <ul class="agents">
+      <li><strong>siaga_front</strong> — understands the family, delegates, applies the plan</li>
+      <li><strong>risk_assessor</strong> — vulnerability ranking for your hazard</li>
+      <li><strong>kit_planner</strong> — per-person-per-day quantities</li>
+      <li><strong>budget_planner</strong> — buy-now / buy-next / nice-to-have in rupiah</li>
+      <li><strong>comms_planner</strong> — meeting points &amp; outage communication</li>
+    </ul>
+    <p class="fine">Machine-readable: <a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./siaga_web.network.json">siaga_web.network.json</a> · <a href="./links.json">links.json</a> · <a href="./.well-known/agent-card.json">agent card</a></p>
+  </section>
+</main>
+
+<footer class="wrap fine">SiagaWeb is an open-source entry for the Open Agentic Web Challenge. Everything runs in your browser; no household data leaves this page unless you add your own LLM key, in which case your chat goes only to your chosen router.</footer>
+
+<dialog id="consent">
+  <h3 id="consent-title">Approve connection?</h3>
+  <p id="consent-body"></p>
+  <div class="row">
+    <button id="consent-yes" class="primary">Approve</button>
+    <button id="consent-no">Decline</button>
+  </div>
+</dialog>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
